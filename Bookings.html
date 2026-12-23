@@ -90,6 +90,11 @@ tailwind.config = {
         <p class="err mt-1 hidden text-sm text-red" data-for="subject">Please tell me what you're looking for.</p>
       </div>
       <div>
+        <label for="budget" class="mb-1.5 block text-sm font-medium">Budget *</label>
+        <input id="budget" name="budget" type="text" required placeholder="e.g. $500" class="w-full rounded-lg border border-white/20 bg-transparent px-4 py-3 outline-none placeholder:text-white/30 focus:border-red">
+        <p class="err mt-1 hidden text-sm text-red" data-for="budget">Please enter your budget.</p>
+      </div>
+      <div>
         <label for="message" class="mb-1.5 block text-sm font-medium">Message *</label>
         <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project, preferred dates, location, and any requirements." class="w-full resize-y rounded-lg border border-white/20 bg-transparent px-4 py-3 outline-none placeholder:text-white/30 focus:border-red"></textarea>
         <p class="err mt-1 hidden text-sm text-red" data-for="message">Please enter a message.</p>
@@ -137,6 +142,7 @@ tailwind.config = {
     email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
     phone:   v => v.trim().length >= 7 && /^[\d\s+\-()]+$/.test(v),
     subject: v => v.trim().length > 0,
+    budget:  v => v.trim().length > 0,
     message: v => v.trim().length > 0,
   };
 
@@ -168,13 +174,13 @@ tailwind.config = {
     const f = Object.fromEntries(new FormData(form));
     const message =
       `New Booking Inquiry\n\nCLIENT INFORMATION:\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}\n\n` +
-      `BOOKING DETAILS:\nInquiry Type: ${f.subject}\n\nSPECIAL REQUESTS / MESSAGE:\n${f.message}\n`;
+      `BOOKING DETAILS:\nInquiry Type: ${f.subject}\nBudget: ${f.budget}\n\nSPECIAL REQUESTS / MESSAGE:\n${f.message}\n`;
 
     btn.disabled = true; btn.textContent = 'Sending...';
     emailjs.send('service_gfttp4s', 'template_v01f3qj', {
       to_email: 'collinxander1@gmail.com',
       client_name: f.name, client_email: f.email, client_phone: f.phone,
-      inquiry_type: f.subject, message
+      inquiry_type: f.subject, budget: f.budget, message
     }).then(() => {
       say('Message sent! I\'ll get back to you soon.', true);
       setTimeout(() => { location.href = 'https://collinxander.com/thank-you'; }, 800);
